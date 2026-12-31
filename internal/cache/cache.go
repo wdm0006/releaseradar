@@ -53,6 +53,9 @@ func Load() (*Cache, error) {
 	if err := json.Unmarshal(data, &c); err != nil {
 		return &Cache{}, nil
 	}
+	for i := range c.Releases {
+		c.Releases[i] = c.Releases[i].Sanitized()
+	}
 	return &c, nil
 }
 

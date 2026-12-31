@@ -71,7 +71,7 @@ func FetchChangelogCommitDate(repo string) (string, error) {
 }
 
 func ParseChangelogEntries(changelog, repo, fallbackDate string) []Release {
-	lines := strings.Split(changelog, "\n")
+	lines := strings.Split(StripControl(changelog), "\n")
 	var entries []Release
 	var currentVersion string
 	var currentDate string

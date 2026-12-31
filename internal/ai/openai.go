@@ -8,6 +8,8 @@ import (
 	"net/http"
 	"os"
 	"time"
+
+	"github.com/wdm0006/releaseradar/internal/github"
 )
 
 const openAIURL = "https://api.openai.com/v1/chat/completions"
@@ -106,5 +108,5 @@ func callOpenAI(systemPrompt, userPrompt string, schema *respFormat) (string, er
 		return "", fmt.Errorf("no response from OpenAI")
 	}
 
-	return chatResp.Choices[0].Message.Content, nil
+	return github.StripControl(chatResp.Choices[0].Message.Content), nil
 }

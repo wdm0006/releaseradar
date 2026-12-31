@@ -103,5 +103,5 @@ func SummarizeReleases(releases []github.Release) (string, error) {
 		}
 	}
 
-	return b.String(), nil
+	return github.StripControl(b.String()), nil
 }

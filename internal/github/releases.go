@@ -37,6 +37,7 @@ func FetchReleases(repo string) ([]Release, error) {
 		}
 
 		for i := range releases {
+			releases[i] = releases[i].Sanitized()
 			releases[i].Repo = repo
 		}
 		allReleases = append(allReleases, releases...)
