@@ -162,3 +162,20 @@ func TestMergeEmpty(t *testing.T) {
 		t.Fatalf("expected 1 release, got %d", len(merged))
 	}
 }
+
+func TestLoadStripsEscapeSequencesFromSavedReleases(t *testing.T) {
+	t.Setenv("HOME", t.TempDir())
+
+	c := &Cache{Releases: []github.Release{{Repo: "owner/repo", TagName: "v1", Body: "notes\x1b]52;c;cHduZWQ=\x07"}}}
+	if err := c.Save([]string{"owner/repo"}); err != nil {
+		t.Fatalf("Save() error: %v", err)
+	}
+
+	loaded, err := Load()
+	if err != nil {
+		t.Fatalf("Load() error: %v", err)
+	}
+	if body := loaded.Releases[0].Body; body != "notes]52;c;cHduZWQ=" {
+		t.Errorf("Body = %q", body)
+	}
+}

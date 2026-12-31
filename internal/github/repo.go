@@ -31,5 +31,12 @@ func FetchRepoInfo(repo string) (RepoInfo, error) {
 		return RepoInfo{}, fmt.Errorf("failed to parse repo info for %s: %w", repo, err)
 	}
 
+	info.Description = StripControl(info.Description)
+	info.Language = StripControl(info.Language)
+	info.Homepage = StripControl(info.Homepage)
+	for i := range info.Topics {
+		info.Topics[i] = StripControl(info.Topics[i])
+	}
+
 	return info, nil
 }
